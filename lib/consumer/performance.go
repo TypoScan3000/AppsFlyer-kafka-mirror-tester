@@ -20,10 +20,10 @@ var (
 	// Prometheus
 	latencyHistogram prometheus.Histogram
 
-	// And this one has a mice text UI.
+	// And this one has a nice text UI.
 	tachymeterHistogram *tachymeter.Tachymeter
 
-	// Define the time windows in which metrics are aggregater for.
+	// Define the time windows in which metrics are aggregated for.
 	// How to read this? "20s1s" means a chart will be displayed for 20 seconds and each
 	// item in this chart is a 1 second average.
 	tachymeterMeasurementWindows = []string{"20s1s", "1m1s", "2m1s", "15m30s", "1h1m"}

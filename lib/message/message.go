@@ -18,7 +18,7 @@ const (
 	KeyProducerID = "id"
 )
 
-// Create a mew message with headers, timestamp and size.
+// Create a new message with headers, timestamp and size.
 // Does not set TopicPartition.
 func Create(
 	producerID types.ProducerID,

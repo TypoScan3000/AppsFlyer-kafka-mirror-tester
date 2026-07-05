@@ -18,7 +18,7 @@ type Data struct {
 	Topic             types.Topic
 	// The actual payload (without metadata)
 	Payload []byte
-	// The total payload lenght, including metadata sent inside the payload
+	// The total payload length, including metadata sent inside the payload
 	TotalPayloadLength uint64
 }
 

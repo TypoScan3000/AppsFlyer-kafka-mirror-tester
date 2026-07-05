@@ -25,7 +25,7 @@ var consumeCmd = &cobra.Command{
 	Use:   "consume",
 	Short: "Consume messages from kafka and aggregate results",
 	Long: `Consumes messages from kafka and collects statistics about them.
-Namely latency statistics and sequence number bookeeping.`,
+Namely latency statistics and sequence number bookkeeping.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		ctx := context.Background()
 		brokers := types.Brokers(*cBootstraServers)
@@ -42,9 +42,9 @@ Namely latency statistics and sequence number bookeeping.`,
 func init() {
 	rootCmd.AddCommand(consumeCmd)
 
-	cTopics = consumeCmd.Flags().String("topics", "", "List of topics to consume from (coma separated)")
+	cTopics = consumeCmd.Flags().String("topics", "", "List of topics to consume from (comma separated)")
 	consumeCmd.MarkFlagRequired("topics")
-	cBootstraServers = consumeCmd.Flags().String("bootstrap-servers", "", "List of host:port bootstrap servers (coma separated)")
+	cBootstraServers = consumeCmd.Flags().String("bootstrap-servers", "", "List of host:port bootstrap servers (comma separated)")
 	consumeCmd.MarkFlagRequired("bootstrap-servers")
 	consumerGroup = consumeCmd.Flags().String("consumer-group", "", "The kafka consumer group name")
 	consumeCmd.MarkFlagRequired("consumer-group")

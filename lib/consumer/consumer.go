@@ -39,7 +39,7 @@ func init() {
 }
 
 // ConsumeAndAnalyze consumes messages from the kafka topic and analyzes their correctness and performance.
-// The function blocks forever (or until the context is cancled, or until a signal is sent)
+// The function blocks forever (or until the context is canceled, or until a signal is sent)
 func ConsumeAndAnalyze(
 	ctx context.Context,
 	brokers types.Brokers,
@@ -80,7 +80,7 @@ func ConsumeAndAnalyze(
 }
 
 // loops through the kafka consumer channel and consumes all events
-// The loop runs forever until the context is cancled or a signal is sent (SIGINT or SIGTERM)
+// The loop runs forever until the context is canceled or a signal is sent (SIGINT or SIGTERM)
 func consumeForever(
 	ctx context.Context,
 	c *kafka.Consumer,
@@ -100,7 +100,7 @@ func consumeForever(
 			log.Infof("Done. %s", ctx.Err())
 			return
 		case ev := <-c.Events():
-			// Most events are typically juse messages, still we are also interested in
+			// Most events are typically just messages, still we are also interested in
 			// Partition changes, EOF and Errors
 			switch e := ev.(type) {
 			case kafka.AssignedPartitions:

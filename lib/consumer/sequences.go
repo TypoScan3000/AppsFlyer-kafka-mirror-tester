@@ -12,11 +12,11 @@ import (
 )
 
 var (
-	// Map of producer,topic,key -> latest sequence number recieved from this key
+	// Map of producer,topic,key -> latest sequence number received from this key
 	receivedSequenceNumbers map[string]types.SequenceNumber
 
-	// For each measurement there are two kind of counters, one is a simple counter that
-	// simply keeps count of how many such events occured.
+	// For each measurement there are two kinds of counters, one is a simple counter that
+	// simply keeps count of how many such events occurred.
 	// And the other is a prometheus.Counter instance which measures temporary values of that count
 	// (e.g. last minute, last 15 minutes etc)
 	sameMessagesCounter    prometheus.Counter
@@ -33,10 +33,10 @@ func init() {
 	receivedSequenceNumbers = make(map[string]types.SequenceNumber)
 }
 
-// For each message validates that the sequence numnber that corresponds to the producer and the topic
+// For each message validates that the sequence number that corresponds to the producer and the topic
 // are in order.
 // If they are not in order, will log it and accumulate in counters.
-// The function accesses some global varialbe that aren't thread safe (receivedSequenceNumbers) which makes the function not thread safe by itself.
+// The function accesses some global variables that aren't thread safe (receivedSequenceNumbers) which makes the function not thread safe by itself.
 func validateSequence(data *message.Data) {
 	seq := data.Sequence
 	key := createSeqnenceNumberKey(data.ProducerID, data.Topic, data.MessageKey)
@@ -48,7 +48,7 @@ func validateSequence(data *message.Data) {
 				data.Topic, data.ProducerID, data.MessageKey, data.Sequence)
 		}
 		receivedSequenceNumbers[key] = seq
-		log.Tracef("Message received first of it's producer-topic: %s", data)
+		log.Tracef("Message received first of its producer-topic: %s", data)
 		inOrderMessagesCounter.Add(1)
 		atomic.AddUint64(&inOrderMessagesCount, 1)
 		return
